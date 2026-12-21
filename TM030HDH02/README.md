@@ -90,6 +90,8 @@ Depois disso, o power mode (`0x0A`) lê `9C` e o autodiagnóstico (`0x0F`) lê `
 
 Com os resistores de 1 kΩ, os pulsos de WR precisam de ~1 µs; pulsos mais curtos corrompem a imagem.
 
+A varredura [`scan_display_8080`](../ferramentas/scan_display_8080/) tem essa ligação pronta em `DISPLAY_CFG 1`.
+
 O [`teste_8080`](teste_8080/) usa essa ligação, sem biblioteca: desenha barras e lê de volta os pixels para conferir.
 
 O [`User_Setup.h`](User_Setup.h) para a TFT_eSPI usa **outra ligação**, sem os resistores e com todos os dados abaixo do GPIO32, como a biblioteca exige. **Ainda não foi testado.**
