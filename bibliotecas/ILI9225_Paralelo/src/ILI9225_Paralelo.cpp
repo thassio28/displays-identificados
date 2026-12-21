@@ -33,7 +33,7 @@ bool ILI9225_Paralelo::begin(bool lento) {
     digitalWrite(_rst, LOW); delay(20);
     digitalWrite(_rst, HIGH); delay(150);
   }
-  CLR_MASK(_maskCS);   // CS fica baixo: o barramento e so deste display
+  digitalWrite(_cs, LOW);   // CS fica baixo: o barramento e so deste display
 
   // Energizacao
   escreveReg(0x10, 0x0000); escreveReg(0x11, 0x0000); escreveReg(0x12, 0x0000);
@@ -76,6 +76,15 @@ bool ILI9225_Paralelo::begin(bool lento) {
 
 // ---------------- Barramento ----------------
 void ILI9225_Paralelo::escreveByte(uint8_t v) {
+  if (_compat) {
+    for (int k = 0; k < 8; k++) digitalWrite(_d[k], (v >> k) & 1);
+    if (_lento) delayMicroseconds(1);
+    digitalWrite(_wr, LOW);
+    if (_lento) delayMicroseconds(1);
+    digitalWrite(_wr, HIGH);
+    if (_lento) delayMicroseconds(1);
+    return;
+  }
   CLR_MASK(_maskD | _maskWR);
   SET_MASK(_tabela[v]);
   if (_lento) delayMicroseconds(1);
@@ -83,11 +92,17 @@ void ILI9225_Paralelo::escreveByte(uint8_t v) {
   if (_lento) delayMicroseconds(1);
 }
 
+void ILI9225_Paralelo::pinoRS(int v) {
+  if (_compat) digitalWrite(_rs, v);
+  else if (v) SET_MASK(_maskRS);
+  else CLR_MASK(_maskRS);
+}
+
 void ILI9225_Paralelo::indice(uint16_t reg) {
-  CLR_MASK(_maskRS);
+  pinoRS(LOW);
   escreveByte(reg >> 8);
   escreveByte(reg);
-  SET_MASK(_maskRS);
+  pinoRS(HIGH);
 }
 
 void ILI9225_Paralelo::dado16(uint16_t v) {
@@ -108,9 +123,13 @@ uint16_t ILI9225_Paralelo::leReg(uint16_t reg) {
   for (int i = 0; i < 2; i++) {
     digitalWrite(_rd, LOW);
     delayMicroseconds(3);
-    uint32_t in = REG_READ(GPIO_IN_REG);
     uint8_t b = 0;
-    for (int k = 0; k < 8; k++) if (in & (1UL << _d[k])) b |= 1 << k;
+    if (_compat) {
+      for (int k = 0; k < 8; k++) if (digitalRead(_d[k])) b |= 1 << k;
+    } else {
+      uint32_t in = REG_READ(GPIO_IN_REG);
+      for (int k = 0; k < 8; k++) if (in & (1UL << _d[k])) b |= 1 << k;
+    }
     digitalWrite(_rd, HIGH);
     delayMicroseconds(1);
     v = (v << 8) | b;

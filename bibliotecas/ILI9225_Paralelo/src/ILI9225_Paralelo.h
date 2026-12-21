@@ -34,6 +34,10 @@ public:
   bool begin(bool lento = true);
   void setLento(bool lento) { _lento = lento; }
 
+  // compat = true: aciona os pinos com digitalWrite (mais lento, mas funciona
+  // em qualquer configuracao). Chame antes de begin().
+  void setModoCompat(bool compat) { _compat = compat; }
+
   uint16_t leID();                       // 0x9225 no ILI9225 (exige o pino RD)
   void ligaDisplay(bool liga);
   void invertDisplay(bool inverte) override;
@@ -64,9 +68,11 @@ private:
   int8_t _cs, _rs, _wr, _rd, _rst, _d[8];
   uint32_t _maskD, _maskWR, _maskRS, _maskCS, _tabela[256];
   bool _lento = true;
+  bool _compat = false;
   bool _invertido = false;
 
   void escreveByte(uint8_t v);
+  void pinoRS(int v);
   void indice(uint16_t reg);
   void dado16(uint16_t v);
   void repete(uint16_t cor, uint32_t n);

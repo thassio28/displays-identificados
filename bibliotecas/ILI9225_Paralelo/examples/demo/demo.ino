@@ -17,8 +17,13 @@
 const int8_t DADOS[8] = {17, 18, 19, 21, 22, 23, 25, 26};
 ILI9225_Paralelo tft(4, 13, 14, 16, 27, DADOS);   // CS, RS, WR, RD, RST, dados
 
+// Se a tela ficar branca, troque para true (aciona os pinos com digitalWrite)
+#define MODO_COMPAT false
+
 void setup() {
   Serial.begin(115200);
+  delay(1000);
+  tft.setModoCompat(MODO_COMPAT);
   if (!tft.begin(LENTO)) Serial.printf("ID inesperado: 0x%04X\n", tft.leID());
 }
 
