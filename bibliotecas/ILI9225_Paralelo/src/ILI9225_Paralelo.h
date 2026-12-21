@@ -9,6 +9,8 @@
 #include <Arduino.h>
 #include <Adafruit_GFX.h>
 
+#define ILI9225_PARALELO_VERSAO "1.0.2"
+
 #define ILI9225_LARGURA 176
 #define ILI9225_ALTURA  220
 
@@ -32,7 +34,10 @@ public:
   // lento = true: pulsos de ~1 us, necessario com resistores de 1 k nos sinais.
   // Com ligacao direta (ou 22 a 33 ohms), use false.
   bool begin(bool lento = true);
-  void setLento(bool lento) { _lento = lento; }
+  void setLento(bool lento) { _atraso = lento ? 1 : 0; }
+  // Pausa em microssegundos em cada borda do barramento (0 = sem pausa).
+  // Lento equivale a 1. Aumente se a imagem falhar com fios longos ou resistores.
+  void setAtraso(uint8_t us) { _atraso = us; }
 
   // compat = true: aciona os pinos com digitalWrite (mais lento, mas funciona
   // em qualquer configuracao). Chame antes de begin().
@@ -67,7 +72,7 @@ public:
 private:
   int8_t _cs, _rs, _wr, _rd, _rst, _d[8];
   uint32_t _maskD, _maskWR, _maskRS, _maskCS, _tabela[256];
-  bool _lento = true;
+  uint8_t _atraso = 1;
   bool _compat = false;
   bool _invertido = false;
 

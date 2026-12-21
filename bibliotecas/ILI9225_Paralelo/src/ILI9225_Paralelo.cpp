@@ -12,7 +12,8 @@ ILI9225_Paralelo::ILI9225_Paralelo(int8_t cs, int8_t rs, int8_t wr, int8_t rd, i
 }
 
 bool ILI9225_Paralelo::begin(bool lento) {
-  _lento = lento;
+  if (!lento) _atraso = 0;
+  else if (_atraso == 0) _atraso = 1;
   _maskD = 0;
   for (int k = 0; k < 8; k++) _maskD |= 1UL << _d[k];
   _maskWR = 1UL << _wr;
@@ -78,18 +79,18 @@ bool ILI9225_Paralelo::begin(bool lento) {
 void ILI9225_Paralelo::escreveByte(uint8_t v) {
   if (_compat) {
     for (int k = 0; k < 8; k++) digitalWrite(_d[k], (v >> k) & 1);
-    if (_lento) delayMicroseconds(1);
+    if (_atraso) delayMicroseconds(_atraso);
     digitalWrite(_wr, LOW);
-    if (_lento) delayMicroseconds(1);
+    if (_atraso) delayMicroseconds(_atraso);
     digitalWrite(_wr, HIGH);
-    if (_lento) delayMicroseconds(1);
+    if (_atraso) delayMicroseconds(_atraso);
     return;
   }
   CLR_MASK(_maskD | _maskWR);
   SET_MASK(_tabela[v]);
-  if (_lento) delayMicroseconds(1);
+  if (_atraso) delayMicroseconds(_atraso);
   SET_MASK(_maskWR);
-  if (_lento) delayMicroseconds(1);
+  if (_atraso) delayMicroseconds(_atraso);
 }
 
 // O RS precisa estar estavel antes da descida do WR seguinte. Com resistores
@@ -99,7 +100,7 @@ void ILI9225_Paralelo::pinoRS(int v) {
   if (_compat) digitalWrite(_rs, v);
   else if (v) SET_MASK(_maskRS);
   else CLR_MASK(_maskRS);
-  if (_lento) delayMicroseconds(2);
+  if (_atraso) delayMicroseconds(2 * _atraso);
   else { for (volatile int i = 0; i < 4; i++) {} }
 }
 

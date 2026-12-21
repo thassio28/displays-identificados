@@ -8,7 +8,7 @@ A TFT_eSPI não tem driver para o ILI9225, e a TFT_22_ILI9225 só funciona em SP
 
 1. Instale a **Adafruit GFX Library** pelo Gerenciador de Bibliotecas.
 2. Copie a pasta `ILI9225_Paralelo` para `Documentos/Arduino/libraries`, ou compacte-a em `.zip` e use *Sketch → Incluir biblioteca → Adicionar biblioteca .ZIP*.
-3. Abra *Arquivo → Exemplos → ILI9225_Paralelo → demo*. Se a tela ficar branca, rode o exemplo *diagnostico*, que testa os dois modos de acionar os pinos.
+3. Abra *Arquivo → Exemplos → ILI9225_Paralelo → demo*. Se a tela ficar branca, rode o exemplo *diagnostico*.
 
 ## Uso
 
@@ -33,6 +33,7 @@ void setup() {
 |---|---|
 | `begin(lento)` | Inicializa. Retorna `false` se o ID lido não for `0x9225`. `lento = true` usa pulsos de ~1 µs, necessários com resistores de 1 kΩ |
 | `setLento(bool)` | Troca a velocidade depois de iniciado |
+| `setAtraso(us)` | Pausa em microssegundos em cada borda do barramento (0 = sem pausa) |
 | `setModoCompat(bool)` | `true` aciona os pinos com `digitalWrite` (mais lento, funciona em qualquer configuração). Chame antes de `begin` |
 | `setRotation(0..3)` | 0 e 2 retrato (176×220), 1 e 3 paisagem (220×176) |
 | `invertDisplay(bool)` | Inverte as cores |
@@ -50,7 +51,7 @@ Além disso, todas as funções da Adafruit_GFX: `drawLine`, `fillCircle`, `draw
 
 ## Observação sobre o RS
 
-O RS precisa estar estável antes da descida do WR. Com os resistores de 1 kΩ, a borda do RS demora a subir; sem uma pausa, o primeiro byte depois do índice era tratado como parte dele, e a inicialização falhava (tela branca). A biblioteca espera ~2 µs depois de cada mudança do RS no modo lento.
+O RS precisa estar estável antes da descida do WR. A biblioteca espera depois de cada mudança do RS.
 
 ## Teste
 
