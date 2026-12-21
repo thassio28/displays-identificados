@@ -48,6 +48,10 @@ Além disso, todas as funções da Adafruit_GFX: `drawLine`, `fillCircle`, `draw
 - **Todos os pinos entre GPIO0 e GPIO31.**
 - O pino RD é opcional: passe `-1` para não usar. Sem ele, `begin` não confere o ID.
 
+## Observação sobre o RS
+
+O RS precisa estar estável antes da descida do WR. Com os resistores de 1 kΩ, a borda do RS demora a subir; sem uma pausa, o primeiro byte depois do índice era tratado como parte dele, e a inicialização falhava (tela branca). A biblioteca espera ~2 µs depois de cada mudança do RS no modo lento.
+
 ## Teste
 
 O driver foi comparado, pixel a pixel, com a renderização de referência da própria Adafruit_GFX (`GFXcanvas16`), num modelo do ILI9225 com janela e sentido de varredura, nas quatro rotações: texto, formas, recorte nas bordas e imagens saíram idênticos. Ainda falta confirmar a velocidade no hardware.

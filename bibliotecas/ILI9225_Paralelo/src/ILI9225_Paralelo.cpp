@@ -92,10 +92,15 @@ void ILI9225_Paralelo::escreveByte(uint8_t v) {
   if (_lento) delayMicroseconds(1);
 }
 
+// O RS precisa estar estavel antes da descida do WR seguinte. Com resistores
+// em serie (1 k nos testes), a borda do RS demora: sem a pausa, o primeiro
+// byte depois do indice era lido como parte do indice.
 void ILI9225_Paralelo::pinoRS(int v) {
   if (_compat) digitalWrite(_rs, v);
   else if (v) SET_MASK(_maskRS);
   else CLR_MASK(_maskRS);
+  if (_lento) delayMicroseconds(2);
+  else { for (volatile int i = 0; i < 4; i++) {} }
 }
 
 void ILI9225_Paralelo::indice(uint16_t reg) {
