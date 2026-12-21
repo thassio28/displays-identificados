@@ -31,7 +31,7 @@ void setup() {
 
 | Função | Descrição |
 |---|---|
-| `begin(lento)` | Inicializa. Retorna `false` se o ID lido não for `0x9225`. `lento = true` usa pulsos de ~1 µs, necessários com resistores de 1 kΩ |
+| `begin(lento)` | Inicializa, confere os registradores e repete se precisar. Retorna `false` se não conseguir. `lento = true` usa pulsos de ~1 µs, necessários com resistores de 1 kΩ |
 | `setLento(bool)` | Troca a velocidade depois de iniciado |
 | `setAtraso(us)` | Pausa em microssegundos em cada borda do barramento (0 = sem pausa) |
 | `setModoCompat(bool)` | `true` aciona os pinos com `digitalWrite` (mais lento, funciona em qualquer configuração). Chame antes de `begin` |
@@ -48,6 +48,10 @@ Além disso, todas as funções da Adafruit_GFX: `drawLine`, `fillCircle`, `draw
 - **ESP32** (escreve direto nos registradores de GPIO).
 - **Todos os pinos entre GPIO0 e GPIO31.**
 - O pino RD é opcional: passe `-1` para não usar. Sem ele, `begin` não confere o ID.
+
+## Primeira inicialização
+
+Logo depois de ligar, o ILI9225 pode ficar desalinhado em um byte: no modo de 8 bits ele recebe cada valor de 16 bits em duas metades, e um pulso solto faz ele juntar as metades erradas. O sintoma é a tela branca, com R03 e R07 lidos errado. O `begin` resolve isso com a sincronização do próprio controlador (quatro escritas seguidas de `0x00`) e repete a inicialização, até 3 vezes, se os registradores não conferirem.
 
 ## Observação sobre o RS
 

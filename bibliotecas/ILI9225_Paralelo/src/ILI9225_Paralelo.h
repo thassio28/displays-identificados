@@ -9,7 +9,7 @@
 #include <Arduino.h>
 #include <Adafruit_GFX.h>
 
-#define ILI9225_PARALELO_VERSAO "1.0.2"
+#define ILI9225_PARALELO_VERSAO "1.0.3"
 
 #define ILI9225_LARGURA 176
 #define ILI9225_ALTURA  220
@@ -77,6 +77,8 @@ private:
   bool _invertido = false;
 
   void escreveByte(uint8_t v);
+  void sincroniza();
+  void inicializa();
   void pinoRS(int v);
   void indice(uint16_t reg);
   void dado16(uint16_t v);

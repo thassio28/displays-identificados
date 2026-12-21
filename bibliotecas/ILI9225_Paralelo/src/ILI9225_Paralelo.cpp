@@ -30,11 +30,33 @@ bool ILI9225_Paralelo::begin(bool lento) {
   for (int k = 0; k < 8; k++) pinMode(_d[k], OUTPUT);
 
   delay(100);  // o display precisa estabilizar depois de ligar
+  digitalWrite(_cs, LOW);   // CS fica baixo: o barramento e so deste display
+
+  // A primeira inicializacao depois de ligar pode falhar (o controlador fica
+  // desalinhado em um byte). Confere os registradores e repete se precisar.
+  for (int tentativa = 0; tentativa < 3; tentativa++) {
+    inicializa();
+    setRotation(0);
+    if (_rd < 0) return true;
+    if (leReg(0x07) == 0x1017 && leID() == 0x9225) return true;
+  }
+  return false;
+}
+
+// Zera o contador de metades do barramento de 8 bits: quatro escritas
+// seguidas de 0x00 como indice (funcao de sincronizacao do ILI9225).
+void ILI9225_Paralelo::sincroniza() {
+  pinoRS(LOW);
+  for (int i = 0; i < 4; i++) escreveByte(0x00);
+  pinoRS(HIGH);
+}
+
+void ILI9225_Paralelo::inicializa() {
   if (_rst >= 0) {
     digitalWrite(_rst, LOW); delay(20);
     digitalWrite(_rst, HIGH); delay(150);
   }
-  digitalWrite(_cs, LOW);   // CS fica baixo: o barramento e so deste display
+  sincroniza();
 
   // Energizacao
   escreveReg(0x10, 0x0000); escreveReg(0x11, 0x0000); escreveReg(0x12, 0x0000);
@@ -70,9 +92,6 @@ bool ILI9225_Paralelo::begin(bool lento) {
   escreveReg(0x07, 0x0012);
   delay(50);
   escreveReg(0x07, 0x1017);
-
-  setRotation(0);
-  return _rd < 0 || leID() == 0x9225;
 }
 
 // ---------------- Barramento ----------------
