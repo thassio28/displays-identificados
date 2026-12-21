@@ -27,7 +27,7 @@ Pino 1 é o contato da ponta, do lado da marca preta (ver foto do verso).
 
 | Pino | Sinal | Descrição |
 |---|---|---|
-| 1 | GND ou NC | Não confirmado |
+| 1 | GND | Terra |
 | 2 | XL | Touch resistivo |
 | 3 | YU | Touch resistivo |
 | 4 | XR | Touch resistivo |
@@ -57,11 +57,13 @@ Pino 1 é o contato da ponta, do lado da marca preta (ver foto do verso).
 | 12 (DB0) | GPIO17 | | 19 (DB7) | GPIO26 |
 | 13 (DB1) | GPIO18 | | 20 (RST) | GPIO27 |
 | 14 (DB2) | GPIO19 | | 7 | 3V3 por 22 Ω |
-| 6, 21 | GND | | 22, 23, 24 / 25 | 5 V por 150 Ω cada / GND |
+| 1, 6, 21 | GND | | 22, 23, 24 / 25 | 5 V por 150 Ω cada / GND |
 
 ## Biblioteca
 
-A TFT_eSPI **não tem driver para o ILI9225**, então este display não tem `User_Setup.h`. O [`teste_ili9225`](teste_ili9225/) traz a inicialização completa, sem biblioteca:
+A TFT_eSPI **não tem driver para o ILI9225**, então este display não tem `User_Setup.h`. Em vez disso, use a biblioteca [`ILI9225_Paralelo`](../bibliotecas/ILI9225_Paralelo/), feita para ele: um driver para a Adafruit_GFX, com texto, fontes, formas, imagens e as quatro rotações, já com a ligação desta página no exemplo.
+
+O [`teste_ili9225`](teste_ili9225/) faz o mesmo sem biblioteca, e mostra a inicialização completa:
 
 - Energização: R10–R14 zerados, depois R11 = `0x0018`, R12 = `0x6121`, R13 = `0x006F`, R14 = `0x495F`, R10 = `0x0800`, e R11 = `0x103B`.
 - Configuração: R01 = `0x011C` (220 linhas), R02 = `0x0100`, R03 = `0x1030`, R08 = `0x0808`, R0B = `0x1100`, R0F = `0x0D01`, R15 = `0x0020`.

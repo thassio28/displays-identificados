@@ -9,7 +9,7 @@ Pinouts de displays TFT reaproveitados de aparelhos, levantados sem datasheet po
 | [TM030HDH02](TM030HDH02/) | Nokia Asha 503 | 3,0", 240×320 | Não identificado (ID 7F 83 BE) | Paralela 8080, 8 bits | 24 (B2B) |
 | [FPC-T20B2202](FPC-T20B2202/) | Celular Eyo E71s | 2,0", 176×220 | ILI9225 | Paralela 8080, 8 bits | 25 |
 
-Cada pasta tem o pinout, as características, a descrição dos pinos, fotos e o `User_Setup.h` para a biblioteca [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI).
+Cada pasta tem o pinout, as características, a descrição dos pinos, fotos e o `User_Setup.h` para a biblioteca [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI), ou uma biblioteca própria quando a TFT_eSPI não tem driver para o controlador.
 
 ## Método
 
@@ -32,6 +32,12 @@ Cada pasta tem o pinout, as características, a descrição dos pinos, fotos e o
 | [`ferramentas/teste_display`](ferramentas/teste_display/) | Cores sólidas e borda, para conferir cores, inversão e deslocamento |
 
 Os pinos de FPC e GPIO ficam nos vetores `FPC[]` e `GPIO_[]` no topo de cada varredura.
+
+## Bibliotecas
+
+| Biblioteca | Uso |
+|---|---|
+| [`bibliotecas/ILI9225_Paralelo`](bibliotecas/ILI9225_Paralelo/) | Driver para a Adafruit_GFX: ILI9225 em paralelo 8080 de 8 bits no ESP32 (display FPC-T20B2202) |
 
 ## TFT_eSPI no modo paralelo com o pacote ESP32 3.x
 
