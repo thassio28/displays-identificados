@@ -59,4 +59,4 @@ O RS precisa estar estável antes da descida do WR. A biblioteca espera depois d
 
 ## Teste
 
-O driver foi comparado, pixel a pixel, com a renderização de referência da própria Adafruit_GFX (`GFXcanvas16`), num modelo do ILI9225 com janela e sentido de varredura, nas quatro rotações: texto, formas, recorte nas bordas e imagens saíram idênticos. Ainda falta confirmar a velocidade no hardware.
+O driver foi comparado, pixel a pixel, com a renderização de referência da própria Adafruit_GFX (`GFXcanvas16`), num modelo do ILI9225 com janela e sentido de varredura, nas quatro rotações: texto, formas, recorte nas bordas e imagens saíram idênticos. Testado no hardware (FPC-T20B2202, ESP32 com pacote 3.1.1): as quatro rotações funcionam, e a tela cheia leva 227 ms no modo lento, com resistores de 1 kΩ nos sinais. No modo `digitalWrite` (`setModoCompat(true)`), leva 778 ms.
