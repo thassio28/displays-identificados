@@ -30,7 +30,7 @@
 
 // ---------- Configuracao: escolha o display ----------
 #ifndef DISPLAY_CFG
-#define DISPLAY_CFG 2   // 1 = TM030HDH02, 2 = FPC-T20B2202
+#define DISPLAY_CFG 3   // 1 = TM030HDH02, 2 = FPC-T20B2202, 3 = 024HDHG23 (pinos 11-18), 4 = 024HDHG23 (pinos 21-28)
 #endif
 
 #if DISPLAY_CFG == 1
@@ -40,6 +40,20 @@ const char *NOME[N] = {"E1", "E2", "E3", "E4", "E5", "E6", "E10", "E11",
                        "D1", "D2", "D3", "D4", "D5", "D6", "D8"};
 const int PINO[N]   = { 4,   13,   14,   16,   17,   18,   19,    21,
                         22,   23,   25,   26,   27,   32,   33};
+#elif DISPLAY_CFG == 3 || DISPLAY_CFG == 4
+// 024HDHG23: 8 candidatos a controle (6, 7, 8, 9, 30, 32, 33, 34) e 8 pinos de
+// dados de uma das pontas do barramento de 18 bits. Comandos e ID passam so por
+// DB0-DB7, entao basta ligar a ponta certa. Os outros 10 dados: GND por 10 k.
+const int N = 16;
+#if DISPLAY_CFG == 3
+const char *NOME[N] = {"6", "7", "8", "9", "30", "32", "33", "34",
+                       "11", "12", "13", "14", "15", "16", "17", "18"};
+#else
+const char *NOME[N] = {"6", "7", "8", "9", "30", "32", "33", "34",
+                       "21", "22", "23", "24", "25", "26", "27", "28"};
+#endif
+const int PINO[N]   = { 4,  13,  14,  16,  17,   18,   19,   21,
+                        22,   23,   25,   26,   27,   32,   33,    5};
 #else
 // FPC-T20B2202: 13 sinais (pinos 8 a 20)
 const int N = 13;
